@@ -4,7 +4,23 @@ const contactForm = document.querySelector(".contact-form");
 const formFields = contactForm.querySelectorAll("input, textarea");
 const formConfirmation = document.querySelector(".form-confirmation");
 
+const skillsChart = document.querySelector("#skills-chart");
+
 const contactEmail = "paulniecke@gmail.com";
+
+const skillRatings = [
+    { name: "Java", level: 4 },
+    { name: "Spring Boot", level: 4 },
+    { name: "SQL (MySQL, PostgreSQL)", level: 4 },
+    { name: "Kotlin", level: 3 },
+    { name: "Python", level: 3 },
+    { name: "JavaScript", level: 3 },
+    { name: "HTML/CSS", level: 3 },
+    { name: "GDScript / Godot", level: 3 },
+    { name: "TypeScript", level: 2 },
+    { name: "React", level: 2 },
+    { name: "C#", level: 2 }
+];
 
 const categoryLabels = {
     study: "Studium",
@@ -13,7 +29,7 @@ const categoryLabels = {
 
 function createTechList(techs) {
     const list = document.createElement("ul");
-    list.classList.add("project-tech");
+    list.classList.add("tag-list");
 
     for (const tech of techs) {
         const item = document.createElement("li");
@@ -65,6 +81,47 @@ function showCurrentYear() {
     currentYear.textContent = new Date().getFullYear();
 }
 
+function getCssColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function createSkillsChart() {
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    Chart.defaults.color = getCssColor("--color-text-muted");
+
+    new Chart(skillsChart, {
+        type: "bar",
+        data: {
+            labels: skillRatings.map((skill) => skill.name),
+            datasets: [{
+                label: "Level",
+                data: skillRatings.map((skill) => skill.level),
+                backgroundColor: getCssColor("--color-accent"),
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    min: 0,
+                    max: 5,
+                    ticks: { stepSize: 1 },
+                    grid: { color: getCssColor("--color-border") }
+                },
+                y: {
+                    ticks: { color: getCssColor("--color-text") },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
 function validateField(field) {
     // Reset first, otherwise the field stays invalid even after it is fixed
     field.setCustomValidity("");
@@ -108,3 +165,4 @@ contactForm.addEventListener("submit", handleFormSubmit);
 
 loadProjects();
 showCurrentYear();
+createSkillsChart();

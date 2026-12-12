@@ -175,7 +175,7 @@ footer {
     color: var(--color-text);
 }
 
-.project-tech {
+.tag-list {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -184,12 +184,33 @@ footer {
     list-style: none;
 }
 
-.project-tech li {
+.tag-list li {
     padding: 2px 10px;
     border: 1px solid var(--color-border);
     border-radius: 4px;
     color: var(--color-text-muted);
     font-size: 0.8125rem;
+}
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 48px;
+}
+
+/* Lets the chart shrink again when the window gets narrower */
+.skills-layout > div {
+    min-width: 0;
+}
+
+.skills-layout h3:first-child {
+    margin-top: 0;
+}
+
+/* Fixed height so the page doesn't jump while Chart.js loads */
+.skills-chart {
+    position: relative;
+    height: 400px;
 }
 
 .contact-links {
@@ -264,6 +285,11 @@ footer {
 }
 
 @media (max-width: 600px) {
+    .skills-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
     .contact-form button {
         justify-self: stretch;
     }
