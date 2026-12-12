@@ -1,7 +1,8 @@
 [
     {
         "title": "Lost & Found",
-        "description": "App für Studierende und Mitarbeitende der BFH, um verlorene Gegenstände wiederzufinden. Fundstücke werden mit Zeitpunkt und Ort erfasst, Verlustmeldungen können aufgegeben werden, und ein Chat verbindet Finder und Verlierer. Über mehrere Module hinweg entwickelt.",
+        "description": "Konzept für eine App, mit der Studierende und Mitarbeitende der BFH verlorene Gegenstände wiederfinden: Fundstücke mit Zeitpunkt und Ort erfassen, Verlustmeldungen aufgeben und Finder und Verlierer per Chat verbinden. Über mehrere Module hinweg ausgearbeitet, von den Anforderungen bis zum Business Case.",
+        "tech": ["Requirements Engineering", "Business Case", "Konzept", "Prototype", "Figma"],
         "category": "study"
     },
     {
