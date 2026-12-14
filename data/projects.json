@@ -8,7 +8,7 @@
     {
         "title": "TravelSync",
         "description": "Web-App zur Reiseplanung. Freunde hinzufügen, gemeinsam Reisen planen und Ausgaben verwalten: erfassen, aufteilen, zurückzahlen.",
-        "tech": ["React", "Kotlin"],
+        "tech": ["React", "Kotlin", "Spring Boot", "Next.js", "Tailwind"],
         "category": "private"
     },
     {
