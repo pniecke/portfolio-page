@@ -1,24 +1,12 @@
-const skillsChart = document.querySelector("#skills-chart");
+import { fetchJson } from "./utils.js";
 
-const skillRatings = [
-    { name: "Java", level: 4 },
-    { name: "Spring Boot", level: 4 },
-    { name: "SQL (MySQL, PostgreSQL)", level: 4 },
-    { name: "Kotlin", level: 3 },
-    { name: "Python", level: 3 },
-    { name: "JavaScript", level: 3 },
-    { name: "HTML/CSS", level: 3 },
-    { name: "GDScript / Godot", level: 3 },
-    { name: "TypeScript", level: 2 },
-    { name: "React", level: 2 },
-    { name: "C#", level: 2 }
-];
+const skillsChart = document.querySelector("#skills-chart");
 
 function getCssColor(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-export function createSkillsChart() {
+function createSkillsChart(skillRatings) {
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     Chart.defaults.color = getCssColor("--color-text-muted");
 
@@ -53,4 +41,13 @@ export function createSkillsChart() {
             }
         }
     });
+}
+
+export async function loadSkills() {
+    try {
+        const skillRatings = await fetchJson("data/skills.json");
+        createSkillsChart(skillRatings);
+    } catch {
+        skillsChart.parentElement.textContent = "Die Skills konnten nicht geladen werden.";
+    }
 }

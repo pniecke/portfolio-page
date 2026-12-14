@@ -33,13 +33,18 @@ function readGithubCache() {
         return null;
     }
 
-    const cache = JSON.parse(cached);
+    try {
+        const cache = JSON.parse(cached);
 
-    if (Date.now() - cache.timestamp > cacheDuration) {
+        if (Date.now() - cache.timestamp > cacheDuration) {
+            return null;
+        }
+
+        return cache.repos;
+    } catch {
+        // A broken entry is treated like no cache, so the API is called again
         return null;
     }
-
-    return cache.repos;
 }
 
 function saveGithubCache(repos) {

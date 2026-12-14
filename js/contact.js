@@ -1,8 +1,7 @@
 const contactForm = document.querySelector(".contact-form");
 const formFields = contactForm.querySelectorAll("input, textarea");
 const formConfirmation = document.querySelector(".form-confirmation");
-
-const contactEmail = "paulniecke@gmail.com";
+const contactEmailLink = document.querySelector(".contact-email");
 
 function validateField(field) {
     // Reset first, otherwise the field stays invalid even after it is fixed
@@ -31,7 +30,8 @@ function handleFormSubmit(event) {
     const subject = "Kontaktanfrage von " + name;
     const body = message + "\n\n" + name + "\n" + email;
 
-    window.location.href = "mailto:" + contactEmail
+    // Reuses the mailto link from the HTML so the address only lives there
+    window.location.href = contactEmailLink.href
         + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
 
